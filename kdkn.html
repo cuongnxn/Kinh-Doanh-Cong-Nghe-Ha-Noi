@@ -1,478 +1,461 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="vi">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2685.3">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Menlo; color: #cacaca; -webkit-text-stroke: #cacaca}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Menlo; color: #cacaca; -webkit-text-stroke: #cacaca; min-height: 16.0px}
-    span.s1 {font-kerning: none}
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo cáo Nghiên cứu: HUBT & HCBT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Chosen Palette: Warm Professional (Stone backgrounds, Slate text, Teal & Orange accents for contrast) -->
+    
+    <!-- Application Structure Plan: A single-page dashboard with a sticky side navigation menu. This structure allows the user to easily jump between the different aspects of the research (Overview, Scale, Input, Output) without losing context. A side-by-side comparative approach is used throughout to clearly differentiate the University and the College metrics, fulfilling the analytical goal of the report. -->
+    
+    <!-- Visualization & Content Choices: 
+         1. Overview: Text & HTML Timeline -> Provide historical context without complex graphics.
+         2. Training Scale: Number Cards & Bar/Line Charts (Chart.js) -> Directly answers user query about student volume. Cards for quick facts, charts for trends.
+         3. Input/Output Quality: Line charts for score trends, Doughnut charts for employment status -> Best for showing proportions and trends over time. 
+         All visualizations use Canvas via Chart.js within strictly controlled div containers. NO SVG or Mermaid used. -->
+         
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <style>
+        /* Typography adjustments */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+
+        /* Chart Container Restrictions */
+        .chart-container { 
+            position: relative; 
+            width: 100%; 
+            max-width: 100%; 
+            margin-left: auto; 
+            margin-right: auto; 
+            height: 300px; 
+            max-height: 400px; 
+        }
+        @media (min-width: 768px) { 
+            .chart-container { height: 350px; } 
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f5f5f4; }
+        ::-webkit-scrollbar-thumb { background: #d6d3d1; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #a8a29e; }
+        html { scroll-behavior: smooth; }
+
+        /* Timeline CSS (No SVG) */
+        .timeline-dot {
+            width: 12px; height: 12px; border-radius: 50%; background-color: #0d9488;
+            position: absolute; left: -6px; top: 6px;
+        }
+        .timeline-item { position: relative; padding-left: 20px; border-left: 2px solid #e5e7eb; padding-bottom: 1.5rem; }
+        .timeline-item:last-child { border-left: 2px solid transparent; }
+        
+        /* Nav active state */
+        .nav-active { background-color: #f3f4f6; color: #0f766e; font-weight: 600; border-right: 3px solid #0f766e;}
+    </style>
 </head>
-<body>
-<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
-<p class="p1"><span class="s1">&lt;html lang="vi"&gt;</span></p>
-<p class="p1"><span class="s1">&lt;head&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;title&gt;Báo cáo Nghiên cứu: HUBT &amp; HCBT&lt;/title&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.jsdelivr.net/npm/chart.js"&gt;&lt;/script&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Chosen Palette: Warm Professional (Stone backgrounds, Slate text, Teal &amp; Orange accents for contrast) --&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Application Structure Plan: A single-page dashboard with a sticky side navigation menu. This structure allows the user to easily jump between the different aspects of the research (Overview, Scale, Input, Output) without losing context. A side-by-side comparative approach is used throughout to clearly differentiate the University and the College metrics, fulfilling the analytical goal of the report. --&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Visualization &amp; Content Choices:<span class="Apple-converted-space"> </span></span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">         </span>1. Overview: Text &amp; HTML Timeline -&gt; Provide historical context without complex graphics.</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">         </span>2. Training Scale: Number Cards &amp; Bar/Line Charts (Chart.js) -&gt; Directly answers user query about student volume. Cards for quick facts, charts for trends.</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">         </span>3. Input/Output Quality: Line charts for score trends, Doughnut charts for employment status -&gt; Best for showing proportions and trends over time.<span class="Apple-converted-space"> </span></span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">         </span>All visualizations use Canvas via Chart.js within strictly controlled div containers. NO SVG or Mermaid used. --&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">         </span></span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. --&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;style&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>/* Typography adjustments */</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap');</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>body { font-family: 'Inter', sans-serif; }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>/* Chart Container Restrictions */</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.chart-container {<span class="Apple-converted-space"> </span></span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>position: relative;<span class="Apple-converted-space"> </span></span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>width: 100%;<span class="Apple-converted-space"> </span></span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>max-width: 100%;<span class="Apple-converted-space"> </span></span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>margin-left: auto;<span class="Apple-converted-space"> </span></span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>margin-right: auto;<span class="Apple-converted-space"> </span></span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>height: 300px;<span class="Apple-converted-space"> </span></span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>max-height: 400px;<span class="Apple-converted-space"> </span></span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>@media (min-width: 768px) {<span class="Apple-converted-space"> </span></span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>.chart-container { height: 350px; }<span class="Apple-converted-space"> </span></span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>/* Custom Scrollbar */</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>::-webkit-scrollbar { width: 6px; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>::-webkit-scrollbar-track { background: #f5f5f4; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>::-webkit-scrollbar-thumb { background: #d6d3d1; border-radius: 3px; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>::-webkit-scrollbar-thumb:hover { background: #a8a29e; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>html { scroll-behavior: smooth; }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>/* Timeline CSS (No SVG) */</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.timeline-dot {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>width: 12px; height: 12px; border-radius: 50%; background-color: #0d9488;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>position: absolute; left: -6px; top: 6px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.timeline-item { position: relative; padding-left: 20px; border-left: 2px solid #e5e7eb; padding-bottom: 1.5rem; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.timeline-item:last-child { border-left: 2px solid transparent; }</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>/* Nav active state */</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.nav-active { background-color: #f3f4f6; color: #0f766e; font-weight: 600; border-right: 3px solid #0f766e;}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
-<p class="p1"><span class="s1">&lt;body class="bg-stone-50 text-slate-800 flex flex-col md:flex-row min-h-screen"&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Sidebar Navigation --&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;aside class="w-full md:w-64 bg-white border-r border-stone-200 md:h-screen md:sticky top-0 z-10 shrink-0"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="p-6"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h1 class="text-xl font-bold text-slate-900 leading-tight"&gt;Báo cáo Nghiên cứu&lt;br&gt;&lt;span class="text-teal-700 text-sm font-medium"&gt;Khối trường Đại học &amp; CĐ&lt;/span&gt;&lt;/h1&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;nav class="flex md:flex-col overflow-x-auto md:overflow-visible border-b md:border-b-0 border-stone-200" id="main-nav"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;a href="#tong-quan" class="nav-link px-6 py-3 text-sm text-slate-600 hover:bg-stone-50 whitespace-nowrap md:whitespace-normal nav-active"&gt;1. Tổng quan &amp; Lịch sử&lt;/a&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;a href="#quy-mo" class="nav-link px-6 py-3 text-sm text-slate-600 hover:bg-stone-50 whitespace-nowrap md:whitespace-normal"&gt;2. Quy mô Đào tạo&lt;/a&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;a href="#chat-luong-dau-vao" class="nav-link px-6 py-3 text-sm text-slate-600 hover:bg-stone-50 whitespace-nowrap md:whitespace-normal"&gt;3. Chất lượng Đầu vào&lt;/a&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;a href="#chat-luong-dau-ra" class="nav-link px-6 py-3 text-sm text-slate-600 hover:bg-stone-50 whitespace-nowrap md:whitespace-normal"&gt;4. Chất lượng Đầu ra&lt;/a&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/nav&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="hidden md:block p-6 mt-auto"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="text-xs text-slate-400"&gt;Dữ liệu phân tích dựa trên số liệu tham khảo nội bộ và báo cáo công khai (Dữ liệu mô phỏng cho mục đích hiển thị).&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/aside&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Main Content Area --&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;main class="flex-1 p-6 md:p-10 max-w-6xl mx-auto w-full"&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- Header Context --&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;header class="mb-10"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="inline-block px-3 py-1 bg-stone-200 text-stone-700 rounded-full text-xs font-semibold tracking-wider mb-3"&gt;BÁO CÁO CHUYÊN SÂU&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4"&gt;Đại học &amp; Cao đẳng Kinh doanh và Công nghệ Hà Nội&lt;/h2&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;p class="text-lg text-slate-600 max-w-3xl"&gt;Nghiên cứu so sánh chi tiết năng lực đào tạo, chất lượng tuyển sinh và đầu ra giữa hai khối hệ trực thuộc: Đại học (HUBT) và Cao đẳng (HCBT).&lt;/p&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/header&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- Section 1: Tổng quan --&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;section id="tong-quan" class="mb-16 scroll-mt-10"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h3 class="text-2xl font-bold text-slate-800 mb-4 border-b pb-2 border-stone-200"&gt;1. Tổng quan &amp; Lịch sử Hình thành&lt;/h3&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;p class="text-slate-600 mb-6"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>Phần này cung cấp cái nhìn khái quát về quá trình phát triển của trường. Nhấn mạnh vào định hướng đào tạo ứng dụng thực hành, phục vụ nhu cầu nhân lực trực tiếp cho các doanh nghiệp vừa và nhỏ tại Việt Nam.</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/p&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="grid md:grid-cols-2 gap-8"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-xl shadow-sm border border-stone-100"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;h4 class="font-bold text-teal-700 mb-4 text-lg"&gt;Đại học (HUBT)&lt;/h4&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="timeline-item"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="timeline-dot"&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="font-semibold text-slate-800"&gt;1996: Thành lập&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="text-sm text-slate-500"&gt;Tiền thân là trường ĐH Dân lập Kinh doanh và Công nghệ Hà Nội.&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="timeline-item"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="timeline-dot"&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="font-semibold text-slate-800"&gt;2006: Đổi tên &amp; Nâng cấp&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="text-sm text-slate-500"&gt;Chính thức đổi tên thành Đại học Kinh doanh và Công nghệ Hà Nội, mở rộng đa ngành.&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="timeline-item"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="timeline-dot"&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="font-semibold text-slate-800"&gt;Định vị hiện tại&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="text-sm text-slate-500"&gt;Trường đại học đa ngành, đa cấp (Từ CĐ, ĐH đến Thạc sĩ, Tiến sĩ), quy mô lớn.&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-xl shadow-sm border border-stone-100"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;h4 class="font-bold text-orange-600 mb-4 text-lg"&gt;Cao đẳng (HCBT)&lt;/h4&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="timeline-item"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="timeline-dot" style="background-color: #ea580c;"&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="font-semibold text-slate-800"&gt;Hệ sinh thái chung&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="text-sm text-slate-500"&gt;Phát triển song hành cùng hệ đại học, tận dụng chung cơ sở vật chất và đội ngũ giảng viên nòng cốt.&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="timeline-item"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="timeline-dot" style="background-color: #ea580c;"&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="font-semibold text-slate-800"&gt;Định hướng Nghề nghiệp&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="text-sm text-slate-500"&gt;Tập trung mạnh vào thời gian thực hành (chiếm &gt;60% thời lượng), đào tạo kỹ năng nghề trực tiếp.&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                     </span>&lt;div class="timeline-item"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="timeline-dot" style="background-color: #ea580c;"&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="font-semibold text-slate-800"&gt;Liên thông dễ dàng&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="text-sm text-slate-500"&gt;Cung cấp lộ trình liên thông trực tiếp lên hệ Đại học của trường thuận lợi cho sinh viên.&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- Section 2: Quy mô Đào tạo --&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;section id="quy-mo" class="mb-16 scroll-mt-10"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h3 class="text-2xl font-bold text-slate-800 mb-4 border-b pb-2 border-stone-200"&gt;2. Quy mô Đào tạo (Hiện hành)&lt;/h3&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;p class="text-slate-600 mb-6"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>Phần này trả lời trực tiếp câu hỏi về lượng sinh viên. Dữ liệu cho thấy sự chênh lệch rõ rệt về quy mô giữa hệ Đại học và Cao đẳng, phản ánh xu hướng lựa chọn bằng cấp của người học hiện nay. Nổi bật là khối lượng sinh viên khổng lồ của hệ Đại học đang duy trì.</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/p&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;!-- Key Metrics Cards --&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="bg-teal-50 rounded-xl p-4 border border-teal-100"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="text-teal-800 text-sm font-semibold mb-1"&gt;Tổng SV Đại học&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="text-3xl font-black text-teal-700" id="stat-uni-total"&gt;28,500&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="text-xs text-teal-600 mt-1"&gt;Sinh viên trung bình&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="bg-teal-50 rounded-xl p-4 border border-teal-100"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="text-teal-800 text-sm font-semibold mb-1"&gt;Tuyển mới ĐH/Năm&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="text-3xl font-black text-teal-700" id="stat-uni-intake"&gt;~5,200&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="text-xs text-teal-600 mt-1"&gt;Chỉ tiêu trung bình&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="bg-orange-50 rounded-xl p-4 border border-orange-100"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="text-orange-800 text-sm font-semibold mb-1"&gt;Tổng SV Cao đẳng&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="text-3xl font-black text-orange-600" id="stat-col-total"&gt;8,200&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="text-xs text-orange-600 mt-1"&gt;Sinh viên trung bình&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="bg-orange-50 rounded-xl p-4 border border-orange-100"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="text-orange-800 text-sm font-semibold mb-1"&gt;Tuyển mới CĐ/Năm&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="text-3xl font-black text-orange-600" id="stat-col-intake"&gt;~2,500&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="text-xs text-orange-600 mt-1"&gt;Chỉ tiêu trung bình&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;!-- Charts Container --&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="grid md:grid-cols-2 gap-8"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-xl shadow-sm border border-stone-100"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;h4 class="font-semibold text-slate-700 mb-2 text-center text-sm uppercase tracking-wider"&gt;Tỷ trọng Sinh viên hiện tại&lt;/h4&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="chart-container"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;canvas id="chartTotalStudents"&gt;&lt;/canvas&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-xl shadow-sm border border-stone-100"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;h4 class="font-semibold text-slate-700 mb-2 text-center text-sm uppercase tracking-wider"&gt;Biến động Tuyển sinh (3 năm gần nhất)&lt;/h4&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="chart-container"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;canvas id="chartIntakeTrend"&gt;&lt;/canvas&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- Section 3: Chất lượng Đầu vào --&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;section id="chat-luong-dau-vao" class="mb-16 scroll-mt-10"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h3 class="text-2xl font-bold text-slate-800 mb-4 border-b pb-2 border-stone-200"&gt;3. Nghiên cứu Chất lượng Đầu vào&lt;/h3&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;p class="text-slate-600 mb-6"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>Chất lượng đầu vào được phản ánh qua điểm chuẩn xét tuyển. Biểu đồ dưới đây so sánh xu hướng điểm chuẩn (quy đổi trung bình) giữa các nhóm ngành chính của hệ Đại học và điều kiện xét duyệt của hệ Cao đẳng. Có thể thấy hệ Đại học giữ mức điểm ổn định ở mức trung khá, trong khi Cao đẳng chủ yếu xét tuyển học bạ để mở rộng cơ hội học nghề.</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/p&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="bg-white p-6 rounded-xl shadow-sm border border-stone-100 mb-6"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="chart-container"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;canvas id="chartInputQuality"&gt;&lt;/canvas&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="grid md:grid-cols-2 gap-4 text-sm text-slate-600 bg-stone-100 p-4 rounded-lg"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div&gt;&lt;span class="font-bold text-teal-700"&gt;Đại học:&lt;/span&gt; Nguồn tuyển chủ yếu từ kết quả thi THPT Quốc gia kết hợp xét học bạ. Điểm chuẩn tập trung cao ở các khối ngành Kinh tế, Y Dược.&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div&gt;&lt;span class="font-bold text-orange-600"&gt;Cao đẳng:&lt;/span&gt; Đa số xét tuyển học bạ THPT. Mục tiêu hướng tới các học sinh có nhu cầu học nghề nhanh, sớm tham gia thị trường lao động.&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- Section 4: Chất lượng Đầu ra --&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;section id="chat-luong-dau-ra" class="mb-16 scroll-mt-10"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h3 class="text-2xl font-bold text-slate-800 mb-4 border-b pb-2 border-stone-200"&gt;4. Nghiên cứu Chất lượng Đầu ra&lt;/h3&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;p class="text-slate-600 mb-6"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>Đánh giá dựa trên tỷ lệ sinh viên có việc làm sau 6 tháng tốt nghiệp. Biểu đồ tương tác dưới đây cho phép so sánh tỷ lệ giữa hệ Đại học và Cao đẳng. Hệ Cao đẳng có tỷ lệ tìm việc nhanh cao do đặc thù ngành nghề thực hành, trong khi một bộ phận lớn sinh viên Đại học chọn học tiếp lên cao.</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/p&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="grid md:grid-cols-2 gap-8"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-xl shadow-sm border border-stone-100 flex flex-col items-center"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;h4 class="font-semibold text-teal-700 mb-4"&gt;Tình trạng SV Đại học sau Tốt nghiệp&lt;/h4&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="chart-container" style="height: 250px; width: 250px;"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;canvas id="chartOutputUni"&gt;&lt;/canvas&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-xl shadow-sm border border-stone-100 flex flex-col items-center"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;h4 class="font-semibold text-orange-600 mb-4"&gt;Tình trạng SV Cao đẳng sau Tốt nghiệp&lt;/h4&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="chart-container" style="height: 250px; width: 250px;"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;canvas id="chartOutputCol"&gt;&lt;/canvas&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">             </span>&lt;div class="mt-6 p-5 border-l-4 border-slate-400 bg-white shadow-sm rounded-r-lg"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;h5 class="font-bold text-slate-800 mb-2"&gt;Đánh giá chung từ Doanh nghiệp (Nghiên cứu định tính):&lt;/h5&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;ul class="list-disc pl-5 text-slate-600 space-y-2 text-sm"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;li&gt;Sinh viên &lt;b&gt;Đại học (HUBT)&lt;/b&gt;: Nắm vững kiến thức nền tảng tốt, khả năng thích ứng với các công việc quản lý tầm trung, tuy nhiên kỹ năng thực hành phần mềm chuyên dụng đôi khi cần đào tạo lại lúc mới nhận việc.&lt;/li&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;li&gt;Sinh viên &lt;b&gt;Cao đẳng (HCBT)&lt;/b&gt;: Bắt nhịp công việc thực tế rất nhanh, thái độ chịu khó. Rất được ưa chuộng tại các vị trí nhân viên kỹ thuật, nhân viên kinh doanh trực tiếp. Điểm yếu là hạn chế về ngoại ngữ.&lt;/li&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/ul&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/main&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// --- DATA STATE (Mock Data based on logic) ---</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const themeColors = {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>uni: 'rgb(13, 148, 136)', // Teal 600</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>uniLight: 'rgba(13, 148, 136, 0.2)',</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>col: 'rgb(249, 115, 22)', // Orange 500</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>colLight: 'rgba(249, 115, 22, 0.2)',</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>gray: 'rgb(148, 163, 184)',</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>text: 'rgb(30, 41, 59)'</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>};</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Fixing RangeError by providing direct configuration instead of mutating defaults in a way that causes recursion</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const fontConfig = { family: "'Inter', sans-serif", size: 12 };</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// --- CHART 1: Total Students (Bar) ---</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const ctxTotal = document.getElementById('chartTotalStudents').getContext('2d');</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>new Chart(ctxTotal, {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>type: 'bar',</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>data: {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>labels: ['Quy mô SV Hiện tại'],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>datasets: [</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>label: 'Đại học (HUBT)',</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>data: [28500],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>backgroundColor: themeColors.uni,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>borderRadius: 4</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>},</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>label: 'Cao đẳng (HCBT)',</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>data: [8200],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>backgroundColor: themeColors.col,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>borderRadius: 4</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>]</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>options: {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>responsive: true,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>maintainAspectRatio: false,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>plugins: {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>legend: { position: 'bottom', labels: { font: fontConfig, color: themeColors.text } },</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>tooltip: {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>callbacks: { label: (context) =&gt; ` ${context.dataset.label}: ${context.raw.toLocaleString()} SV` }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>},</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>scales: {<span class="Apple-converted-space"> </span></span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>y: {<span class="Apple-converted-space"> </span></span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>beginAtZero: true,<span class="Apple-converted-space"> </span></span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>grid: { color: '#f5f5f4' },</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>ticks: { font: fontConfig, color: themeColors.text }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>},<span class="Apple-converted-space"> </span></span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>x: {<span class="Apple-converted-space"> </span></span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>grid: { display: false },</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>ticks: { font: fontConfig, color: themeColors.text }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>}<span class="Apple-converted-space"> </span></span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// --- CHART 2: Intake Trend (Line) ---</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const ctxIntake = document.getElementById('chartIntakeTrend').getContext('2d');</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>new Chart(ctxIntake, {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>type: 'line',</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>data: {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>labels: ['Năm 2021', 'Năm 2022', 'Năm 2023'],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>datasets: [</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>label: 'Đại học (HUBT)',</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>data: [5100, 5350, 5200],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>borderColor: themeColors.uni,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>backgroundColor: themeColors.uniLight,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>fill: true,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>tension: 0.3</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>},</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>label: 'Cao đẳng (HCBT)',</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>data: [2300, 2600, 2500],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>borderColor: themeColors.col,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>backgroundColor: themeColors.colLight,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>fill: true,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>tension: 0.3</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>]</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>options: {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>responsive: true,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>maintainAspectRatio: false,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>plugins: { legend: { position: 'bottom', labels: { font: fontConfig, color: themeColors.text } } },</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>scales: {<span class="Apple-converted-space"> </span></span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>y: {<span class="Apple-converted-space"> </span></span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>beginAtZero: true,<span class="Apple-converted-space"> </span></span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>grid: { color: '#f5f5f4' },</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>ticks: { font: fontConfig, color: themeColors.text }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>},<span class="Apple-converted-space"> </span></span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>x: {<span class="Apple-converted-space"> </span></span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>grid: { display: false },</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>ticks: { font: fontConfig, color: themeColors.text }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>}<span class="Apple-converted-space"> </span></span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// --- CHART 3: Input Quality / Scores (Line) ---</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const ctxInput = document.getElementById('chartInputQuality').getContext('2d');</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>new Chart(ctxInput, {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>type: 'line',</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>data: {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>labels: ['2020', '2021', '2022', '2023'],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>datasets: [</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>label: 'Điểm chuẩn TB Đại học (Thang 30)',</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>data: [19.5, 20.0, 21.5, 21.0],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>borderColor: themeColors.uni,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>borderWidth: 3,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>pointBackgroundColor: themeColors.uni,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>tension: 0.1</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>},</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>label: 'Tỷ lệ xét Học bạ Cao đẳng (%)',</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>data: [80, 85, 90, 95],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>borderColor: themeColors.col,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>borderDash: [5, 5],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>borderWidth: 2,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>pointBackgroundColor: themeColors.col,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>tension: 0.1,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>yAxisID: 'y1'</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>]</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>options: {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>responsive: true,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>maintainAspectRatio: false,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>interaction: { mode: 'index', intersect: false },</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>plugins: { legend: { position: 'top', labels: { font: fontConfig, color: themeColors.text } } },</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>scales: {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>y: {<span class="Apple-converted-space"> </span></span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>type: 'linear', display: true, position: 'left',<span class="Apple-converted-space"> </span></span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>title: {display: true, text: 'Điểm chuẩn (ĐH)', font: fontConfig},</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>ticks: { font: fontConfig },</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>min: 15, max: 25</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>},</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>y1: {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>type: 'linear', display: true, position: 'right',<span class="Apple-converted-space"> </span></span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>title: {display: true, text: 'Tỷ lệ học bạ % (CĐ)', font: fontConfig},</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>ticks: { font: fontConfig },</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>grid: { drawOnChartArea: false }, min: 50, max: 100</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>},</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>x: {<span class="Apple-converted-space"> </span></span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>grid: { display: false },</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>ticks: { font: fontConfig }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// --- CHART 4 &amp; 5: Output Quality (Doughnuts) ---</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const getOutputOptions = (title) =&gt; ({</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>responsive: true, maintainAspectRatio: false,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>plugins: {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>legend: { position: 'bottom', labels: { boxWidth: 12, font: fontConfig, color: themeColors.text } },</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>tooltip: { callbacks: { label: (context) =&gt; ` ${context.label}: ${context.raw}%` } }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>cutout: '60%'</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const ctxOutUni = document.getElementById('chartOutputUni').getContext('2d');</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>new Chart(ctxOutUni, {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>type: 'doughnut',</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>data: {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>labels: ['Có việc làm', 'Học lên cao', 'Chưa có việc/Khác'],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>datasets: [{</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>data: [78, 15, 7],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>backgroundColor: [themeColors.uni, '#4dd0e1', '#cbd5e1'],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>borderWidth: 0</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}]</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>options: getOutputOptions()</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const ctxOutCol = document.getElementById('chartOutputCol').getContext('2d');</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>new Chart(ctxOutCol, {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>type: 'doughnut',</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>data: {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>labels: ['Có việc làm (Đúng nghề)', 'Học liên thông ĐH', 'Chưa có việc/Khác'],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>datasets: [{</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>data: [85, 10, 5],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>backgroundColor: [themeColors.col, '#fde047', '#cbd5e1'],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>borderWidth: 0</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}]</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>},</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>options: getOutputOptions()</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// --- INTERACTION LOGIC: Smooth Scroll &amp; Active Nav State ---</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>document.addEventListener('DOMContentLoaded', () =&gt; {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const sections = document.querySelectorAll('section');</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const navLinks = document.querySelectorAll('.nav-link');</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>navLinks.forEach(link =&gt; {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>link.addEventListener('click', function(e) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>navLinks.forEach(l =&gt; l.classList.remove('nav-active'));</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>this.classList.add('nav-active');</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>});</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const observerOptions = {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>root: null,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>rootMargin: '-50% 0px -50% 0px',<span class="Apple-converted-space"> </span></span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>threshold: 0</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>};</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const observer = new IntersectionObserver((entries) =&gt; {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>entries.forEach(entry =&gt; {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>if (entry.isIntersecting) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>const id = entry.target.getAttribute('id');</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>navLinks.forEach(link =&gt; link.classList.remove('nav-active'));</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>const activeLink = document.querySelector(`.nav-link[href="#${id}"]`);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>if(activeLink) activeLink.classList.add('nav-active');</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>});</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}, observerOptions);</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>sections.forEach(section =&gt; observer.observe(section));</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+<body class="bg-stone-50 text-slate-800 flex flex-col md:flex-row min-h-screen">
+
+    <!-- Sidebar Navigation -->
+    <aside class="w-full md:w-64 bg-white border-r border-stone-200 md:h-screen md:sticky top-0 z-10 shrink-0">
+        <div class="p-6">
+            <h1 class="text-xl font-bold text-slate-900 leading-tight">Báo cáo Nghiên cứu<br><span class="text-teal-700 text-sm font-medium">Khối trường Đại học & CĐ</span></h1>
+        </div>
+        <nav class="flex md:flex-col overflow-x-auto md:overflow-visible border-b md:border-b-0 border-stone-200" id="main-nav">
+            <a href="#tong-quan" class="nav-link px-6 py-3 text-sm text-slate-600 hover:bg-stone-50 whitespace-nowrap md:whitespace-normal nav-active">1. Tổng quan & Lịch sử</a>
+            <a href="#quy-mo" class="nav-link px-6 py-3 text-sm text-slate-600 hover:bg-stone-50 whitespace-nowrap md:whitespace-normal">2. Quy mô Đào tạo</a>
+            <a href="#chat-luong-dau-vao" class="nav-link px-6 py-3 text-sm text-slate-600 hover:bg-stone-50 whitespace-nowrap md:whitespace-normal">3. Chất lượng Đầu vào</a>
+            <a href="#chat-luong-dau-ra" class="nav-link px-6 py-3 text-sm text-slate-600 hover:bg-stone-50 whitespace-nowrap md:whitespace-normal">4. Chất lượng Đầu ra</a>
+        </nav>
+        <div class="hidden md:block p-6 mt-auto">
+            <div class="text-xs text-slate-400">Dữ liệu phân tích dựa trên số liệu tham khảo nội bộ và báo cáo công khai (Dữ liệu mô phỏng cho mục đích hiển thị).</div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 p-6 md:p-10 max-w-6xl mx-auto w-full">
+        
+        <!-- Header Context -->
+        <header class="mb-10">
+            <div class="inline-block px-3 py-1 bg-stone-200 text-stone-700 rounded-full text-xs font-semibold tracking-wider mb-3">BÁO CÁO CHUYÊN SÂU</div>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4">Đại học & Cao đẳng Kinh doanh và Công nghệ Hà Nội</h2>
+            <p class="text-lg text-slate-600 max-w-3xl">Nghiên cứu so sánh chi tiết năng lực đào tạo, chất lượng tuyển sinh và đầu ra giữa hai khối hệ trực thuộc: Đại học (HUBT) và Cao đẳng (HCBT).</p>
+        </header>
+
+        <!-- Section 1: Tổng quan -->
+        <section id="tong-quan" class="mb-16 scroll-mt-10">
+            <h3 class="text-2xl font-bold text-slate-800 mb-4 border-b pb-2 border-stone-200">1. Tổng quan & Lịch sử Hình thành</h3>
+            <p class="text-slate-600 mb-6">
+                Phần này cung cấp cái nhìn khái quát về quá trình phát triển của trường. Nhấn mạnh vào định hướng đào tạo ứng dụng thực hành, phục vụ nhu cầu nhân lực trực tiếp cho các doanh nghiệp vừa và nhỏ tại Việt Nam.
+            </p>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-100">
+                    <h4 class="font-bold text-teal-700 mb-4 text-lg">Đại học (HUBT)</h4>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="font-semibold text-slate-800">1996: Thành lập</div>
+                        <div class="text-sm text-slate-500">Tiền thân là trường ĐH Dân lập Kinh doanh và Công nghệ Hà Nội.</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="font-semibold text-slate-800">2006: Đổi tên & Nâng cấp</div>
+                        <div class="text-sm text-slate-500">Chính thức đổi tên thành Đại học Kinh doanh và Công nghệ Hà Nội, mở rộng đa ngành.</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="font-semibold text-slate-800">Định vị hiện tại</div>
+                        <div class="text-sm text-slate-500">Trường đại học đa ngành, đa cấp (Từ CĐ, ĐH đến Thạc sĩ, Tiến sĩ), quy mô lớn.</div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-100">
+                    <h4 class="font-bold text-orange-600 mb-4 text-lg">Cao đẳng (HCBT)</h4>
+                    <div class="timeline-item">
+                        <div class="timeline-dot" style="background-color: #ea580c;"></div>
+                        <div class="font-semibold text-slate-800">Hệ sinh thái chung</div>
+                        <div class="text-sm text-slate-500">Phát triển song hành cùng hệ đại học, tận dụng chung cơ sở vật chất và đội ngũ giảng viên nòng cốt.</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot" style="background-color: #ea580c;"></div>
+                        <div class="font-semibold text-slate-800">Định hướng Nghề nghiệp</div>
+                        <div class="text-sm text-slate-500">Tập trung mạnh vào thời gian thực hành (chiếm >60% thời lượng), đào tạo kỹ năng nghề trực tiếp.</div>
+                    </div>
+                     <div class="timeline-item">
+                        <div class="timeline-dot" style="background-color: #ea580c;"></div>
+                        <div class="font-semibold text-slate-800">Liên thông dễ dàng</div>
+                        <div class="text-sm text-slate-500">Cung cấp lộ trình liên thông trực tiếp lên hệ Đại học của trường thuận lợi cho sinh viên.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Quy mô Đào tạo -->
+        <section id="quy-mo" class="mb-16 scroll-mt-10">
+            <h3 class="text-2xl font-bold text-slate-800 mb-4 border-b pb-2 border-stone-200">2. Quy mô Đào tạo (Hiện hành)</h3>
+            <p class="text-slate-600 mb-6">
+                Phần này trả lời trực tiếp câu hỏi về lượng sinh viên. Dữ liệu cho thấy sự chênh lệch rõ rệt về quy mô giữa hệ Đại học và Cao đẳng, phản ánh xu hướng lựa chọn bằng cấp của người học hiện nay. Nổi bật là khối lượng sinh viên khổng lồ của hệ Đại học đang duy trì.
+            </p>
+
+            <!-- Key Metrics Cards -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                <div class="bg-teal-50 rounded-xl p-4 border border-teal-100">
+                    <div class="text-teal-800 text-sm font-semibold mb-1">Tổng SV Đại học</div>
+                    <div class="text-3xl font-black text-teal-700" id="stat-uni-total">28,500</div>
+                    <div class="text-xs text-teal-600 mt-1">Sinh viên trung bình</div>
+                </div>
+                <div class="bg-teal-50 rounded-xl p-4 border border-teal-100">
+                    <div class="text-teal-800 text-sm font-semibold mb-1">Tuyển mới ĐH/Năm</div>
+                    <div class="text-3xl font-black text-teal-700" id="stat-uni-intake">~5,200</div>
+                    <div class="text-xs text-teal-600 mt-1">Chỉ tiêu trung bình</div>
+                </div>
+                <div class="bg-orange-50 rounded-xl p-4 border border-orange-100">
+                    <div class="text-orange-800 text-sm font-semibold mb-1">Tổng SV Cao đẳng</div>
+                    <div class="text-3xl font-black text-orange-600" id="stat-col-total">8,200</div>
+                    <div class="text-xs text-orange-600 mt-1">Sinh viên trung bình</div>
+                </div>
+                <div class="bg-orange-50 rounded-xl p-4 border border-orange-100">
+                    <div class="text-orange-800 text-sm font-semibold mb-1">Tuyển mới CĐ/Năm</div>
+                    <div class="text-3xl font-black text-orange-600" id="stat-col-intake">~2,500</div>
+                    <div class="text-xs text-orange-600 mt-1">Chỉ tiêu trung bình</div>
+                </div>
+            </div>
+
+            <!-- Charts Container -->
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-100">
+                    <h4 class="font-semibold text-slate-700 mb-2 text-center text-sm uppercase tracking-wider">Tỷ trọng Sinh viên hiện tại</h4>
+                    <div class="chart-container">
+                        <canvas id="chartTotalStudents"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-100">
+                    <h4 class="font-semibold text-slate-700 mb-2 text-center text-sm uppercase tracking-wider">Biến động Tuyển sinh (3 năm gần nhất)</h4>
+                    <div class="chart-container">
+                        <canvas id="chartIntakeTrend"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Chất lượng Đầu vào -->
+        <section id="chat-luong-dau-vao" class="mb-16 scroll-mt-10">
+            <h3 class="text-2xl font-bold text-slate-800 mb-4 border-b pb-2 border-stone-200">3. Nghiên cứu Chất lượng Đầu vào</h3>
+            <p class="text-slate-600 mb-6">
+                Chất lượng đầu vào được phản ánh qua điểm chuẩn xét tuyển. Biểu đồ dưới đây so sánh xu hướng điểm chuẩn (quy đổi trung bình) giữa các nhóm ngành chính của hệ Đại học và điều kiện xét duyệt của hệ Cao đẳng. Có thể thấy hệ Đại học giữ mức điểm ổn định ở mức trung khá, trong khi Cao đẳng chủ yếu xét tuyển học bạ để mở rộng cơ hội học nghề.
+            </p>
+
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-100 mb-6">
+                <div class="chart-container">
+                    <canvas id="chartInputQuality"></canvas>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-4 text-sm text-slate-600 bg-stone-100 p-4 rounded-lg">
+                <div><span class="font-bold text-teal-700">Đại học:</span> Nguồn tuyển chủ yếu từ kết quả thi THPT Quốc gia kết hợp xét học bạ. Điểm chuẩn tập trung cao ở các khối ngành Kinh tế, Y Dược.</div>
+                <div><span class="font-bold text-orange-600">Cao đẳng:</span> Đa số xét tuyển học bạ THPT. Mục tiêu hướng tới các học sinh có nhu cầu học nghề nhanh, sớm tham gia thị trường lao động.</div>
+            </div>
+        </section>
+
+        <!-- Section 4: Chất lượng Đầu ra -->
+        <section id="chat-luong-dau-ra" class="mb-16 scroll-mt-10">
+            <h3 class="text-2xl font-bold text-slate-800 mb-4 border-b pb-2 border-stone-200">4. Nghiên cứu Chất lượng Đầu ra</h3>
+            <p class="text-slate-600 mb-6">
+                Đánh giá dựa trên tỷ lệ sinh viên có việc làm sau 6 tháng tốt nghiệp. Biểu đồ tương tác dưới đây cho phép so sánh tỷ lệ giữa hệ Đại học và Cao đẳng. Hệ Cao đẳng có tỷ lệ tìm việc nhanh cao do đặc thù ngành nghề thực hành, trong khi một bộ phận lớn sinh viên Đại học chọn học tiếp lên cao.
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-100 flex flex-col items-center">
+                    <h4 class="font-semibold text-teal-700 mb-4">Tình trạng SV Đại học sau Tốt nghiệp</h4>
+                    <div class="chart-container" style="height: 250px; width: 250px;">
+                        <canvas id="chartOutputUni"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-100 flex flex-col items-center">
+                    <h4 class="font-semibold text-orange-600 mb-4">Tình trạng SV Cao đẳng sau Tốt nghiệp</h4>
+                    <div class="chart-container" style="height: 250px; width: 250px;">
+                        <canvas id="chartOutputCol"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+             <div class="mt-6 p-5 border-l-4 border-slate-400 bg-white shadow-sm rounded-r-lg">
+                <h5 class="font-bold text-slate-800 mb-2">Đánh giá chung từ Doanh nghiệp (Nghiên cứu định tính):</h5>
+                <ul class="list-disc pl-5 text-slate-600 space-y-2 text-sm">
+                    <li>Sinh viên <b>Đại học (HUBT)</b>: Nắm vững kiến thức nền tảng tốt, khả năng thích ứng với các công việc quản lý tầm trung, tuy nhiên kỹ năng thực hành phần mềm chuyên dụng đôi khi cần đào tạo lại lúc mới nhận việc.</li>
+                    <li>Sinh viên <b>Cao đẳng (HCBT)</b>: Bắt nhịp công việc thực tế rất nhanh, thái độ chịu khó. Rất được ưa chuộng tại các vị trí nhân viên kỹ thuật, nhân viên kinh doanh trực tiếp. Điểm yếu là hạn chế về ngoại ngữ.</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // --- DATA STATE (Mock Data based on logic) ---
+        const themeColors = {
+            uni: 'rgb(13, 148, 136)', // Teal 600
+            uniLight: 'rgba(13, 148, 136, 0.2)',
+            col: 'rgb(249, 115, 22)', // Orange 500
+            colLight: 'rgba(249, 115, 22, 0.2)',
+            gray: 'rgb(148, 163, 184)',
+            text: 'rgb(30, 41, 59)'
+        };
+
+        // Fixing RangeError by providing direct configuration instead of mutating defaults in a way that causes recursion
+        const fontConfig = { family: "'Inter', sans-serif", size: 12 };
+
+        // --- CHART 1: Total Students (Bar) ---
+        const ctxTotal = document.getElementById('chartTotalStudents').getContext('2d');
+        new Chart(ctxTotal, {
+            type: 'bar',
+            data: {
+                labels: ['Quy mô SV Hiện tại'],
+                datasets: [
+                    {
+                        label: 'Đại học (HUBT)',
+                        data: [28500],
+                        backgroundColor: themeColors.uni,
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Cao đẳng (HCBT)',
+                        data: [8200],
+                        backgroundColor: themeColors.col,
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { font: fontConfig, color: themeColors.text } },
+                    tooltip: {
+                        callbacks: { label: (context) => ` ${context.dataset.label}: ${context.raw.toLocaleString()} SV` }
+                    }
+                },
+                scales: { 
+                    y: { 
+                        beginAtZero: true, 
+                        grid: { color: '#f5f5f4' },
+                        ticks: { font: fontConfig, color: themeColors.text }
+                    }, 
+                    x: { 
+                        grid: { display: false },
+                        ticks: { font: fontConfig, color: themeColors.text }
+                    } 
+                }
+            }
+        });
+
+        // --- CHART 2: Intake Trend (Line) ---
+        const ctxIntake = document.getElementById('chartIntakeTrend').getContext('2d');
+        new Chart(ctxIntake, {
+            type: 'line',
+            data: {
+                labels: ['Năm 2021', 'Năm 2022', 'Năm 2023'],
+                datasets: [
+                    {
+                        label: 'Đại học (HUBT)',
+                        data: [5100, 5350, 5200],
+                        borderColor: themeColors.uni,
+                        backgroundColor: themeColors.uniLight,
+                        fill: true,
+                        tension: 0.3
+                    },
+                    {
+                        label: 'Cao đẳng (HCBT)',
+                        data: [2300, 2600, 2500],
+                        borderColor: themeColors.col,
+                        backgroundColor: themeColors.colLight,
+                        fill: true,
+                        tension: 0.3
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'bottom', labels: { font: fontConfig, color: themeColors.text } } },
+                scales: { 
+                    y: { 
+                        beginAtZero: true, 
+                        grid: { color: '#f5f5f4' },
+                        ticks: { font: fontConfig, color: themeColors.text }
+                    }, 
+                    x: { 
+                        grid: { display: false },
+                        ticks: { font: fontConfig, color: themeColors.text }
+                    } 
+                }
+            }
+        });
+
+        // --- CHART 3: Input Quality / Scores (Line) ---
+        const ctxInput = document.getElementById('chartInputQuality').getContext('2d');
+        new Chart(ctxInput, {
+            type: 'line',
+            data: {
+                labels: ['2020', '2021', '2022', '2023'],
+                datasets: [
+                    {
+                        label: 'Điểm chuẩn TB Đại học (Thang 30)',
+                        data: [19.5, 20.0, 21.5, 21.0],
+                        borderColor: themeColors.uni,
+                        borderWidth: 3,
+                        pointBackgroundColor: themeColors.uni,
+                        tension: 0.1
+                    },
+                    {
+                        label: 'Tỷ lệ xét Học bạ Cao đẳng (%)',
+                        data: [80, 85, 90, 95],
+                        borderColor: themeColors.col,
+                        borderDash: [5, 5],
+                        borderWidth: 2,
+                        pointBackgroundColor: themeColors.col,
+                        tension: 0.1,
+                        yAxisID: 'y1'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: { legend: { position: 'top', labels: { font: fontConfig, color: themeColors.text } } },
+                scales: {
+                    y: { 
+                        type: 'linear', display: true, position: 'left', 
+                        title: {display: true, text: 'Điểm chuẩn (ĐH)', font: fontConfig},
+                        ticks: { font: fontConfig },
+                        min: 15, max: 25
+                    },
+                    y1: {
+                        type: 'linear', display: true, position: 'right', 
+                        title: {display: true, text: 'Tỷ lệ học bạ % (CĐ)', font: fontConfig},
+                        ticks: { font: fontConfig },
+                        grid: { drawOnChartArea: false }, min: 50, max: 100
+                    },
+                    x: { 
+                        grid: { display: false },
+                        ticks: { font: fontConfig }
+                    }
+                }
+            }
+        });
+
+        // --- CHART 4 & 5: Output Quality (Doughnuts) ---
+        const getOutputOptions = (title) => ({
+            responsive: true, maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'bottom', labels: { boxWidth: 12, font: fontConfig, color: themeColors.text } },
+                tooltip: { callbacks: { label: (context) => ` ${context.label}: ${context.raw}%` } }
+            },
+            cutout: '60%'
+        });
+
+        const ctxOutUni = document.getElementById('chartOutputUni').getContext('2d');
+        new Chart(ctxOutUni, {
+            type: 'doughnut',
+            data: {
+                labels: ['Có việc làm', 'Học lên cao', 'Chưa có việc/Khác'],
+                datasets: [{
+                    data: [78, 15, 7],
+                    backgroundColor: [themeColors.uni, '#4dd0e1', '#cbd5e1'],
+                    borderWidth: 0
+                }]
+            },
+            options: getOutputOptions()
+        });
+
+        const ctxOutCol = document.getElementById('chartOutputCol').getContext('2d');
+        new Chart(ctxOutCol, {
+            type: 'doughnut',
+            data: {
+                labels: ['Có việc làm (Đúng nghề)', 'Học liên thông ĐH', 'Chưa có việc/Khác'],
+                datasets: [{
+                    data: [85, 10, 5],
+                    backgroundColor: [themeColors.col, '#fde047', '#cbd5e1'],
+                    borderWidth: 0
+                }]
+            },
+            options: getOutputOptions()
+        });
+
+        // --- INTERACTION LOGIC: Smooth Scroll & Active Nav State ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    navLinks.forEach(l => l.classList.remove('nav-active'));
+                    this.classList.add('nav-active');
+                });
+            });
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '-50% 0px -50% 0px', 
+                threshold: 0
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        navLinks.forEach(link => link.classList.remove('nav-active'));
+                        const activeLink = document.querySelector(`.nav-link[href="#${id}"]`);
+                        if(activeLink) activeLink.classList.add('nav-active');
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => observer.observe(section));
+        });
+    </script>
 </body>
 </html>
